@@ -19,8 +19,11 @@ public class IndovinaClient {
                 System.out.println("Il numero segreto \u00e8 piu' basso!");
             else if (msgFromServer.equals(IndovinaServer.MSG_MAGGIORE))
                 System.out.println("Il numero segreto \u00e8 piu' alto!");
-            else if (msgFromServer.equals(IndovinaServer.MSG_INDOVINATO)) {
-                System.out.println("Numero segreto trovato!");
+            else if (msgFromServer.equals(IndovinaServer.MSG_VINTO)) {
+                System.out.println("Hai vinto!");
+                break;
+            } else if (msgFromServer.equals(IndovinaServer.MSG_PERSO)) {
+                System.out.println("Hai perso!");
                 break;
             }
         }
