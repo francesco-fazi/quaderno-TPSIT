@@ -4,7 +4,6 @@ import java.util.*;
 
 public class IndovinaServer {
 
-    // public static final String MSG_INDOVINATO = "0";
     public static final String MSG_MAGGIORE = "1";
     public static final String MSG_MINORE = "2";
     public static final String MSG_ERRORE = "3";
@@ -23,8 +22,8 @@ public class IndovinaServer {
         while (true) {
             System.out.println("--- In attesa di un client...");
             Socket connectionSocket = welcomeSocket.accept();
-            
-            synchronized(connessioni) {
+
+            synchronized (connessioni) {
                 connessioni.add(connectionSocket);
             }
 
@@ -34,23 +33,22 @@ public class IndovinaServer {
                 try {
                     int tentativo;
                     BufferedReader inFromClient = new BufferedReader(
-                        new InputStreamReader(connectionSocket.getInputStream())
-                    );
+                            new InputStreamReader(connectionSocket.getInputStream()));
                     DataOutputStream outToClient = new DataOutputStream(connectionSocket.getOutputStream());
 
                     while (true) {
                         try {
-                            String tentativoStringa = inFromClient.readLine(); 
-                            
+                            String tentativoStringa = inFromClient.readLine();
+
                             if (tentativoStringa == null) {
                                 synchronized (connessioni) {
                                     connessioni.remove(connectionSocket);
                                     break;
                                 }
                             }
-                            
+
                             tentativo = Integer.parseInt(tentativoStringa);
-                            
+
                             if (tentativo > numeroSegreto)
                                 outToClient.writeBytes(MSG_MINORE + "\n");
                             else if (tentativo < numeroSegreto)
