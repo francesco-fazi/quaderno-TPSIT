@@ -12,7 +12,14 @@ public class IndovinaClient {
         String msgFromServer = "";
 
         BufferedReader inFromUser = new BufferedReader(new InputStreamReader(System.in));
-        Socket clientSocket = new Socket("localhost", IndovinaServer.PORTA);
+        Socket clientSocket;
+        while (true) {
+            try {
+                clientSocket = new Socket("hacking.farm", IndovinaServer.PORTA);
+                break;
+            } catch (SocketException _) {
+            }
+        }
         DataOutputStream outToServer = new DataOutputStream(clientSocket.getOutputStream());
         BufferedReader inFromServer = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
 
@@ -20,12 +27,6 @@ public class IndovinaClient {
             while (true) {
                 try {
                     String tentativo = inFromUser.readLine();
-
-                    // try {
-                    //     Thread.sleep(1000);
-                    // } catch (InterruptedException _) {
-                    // }
-                    // String tentativo = "" + guess;
                     outToServer.writeBytes(tentativo + '\n');
                     outToServer.flush();
                 } catch (IOException e) {

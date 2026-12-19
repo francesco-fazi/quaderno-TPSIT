@@ -72,10 +72,12 @@ public class IndovinaServer {
                             outToClient.writeBytes(MSG_ERRORE + "\n");
                         }
                     }
-
-                    connectionSocket.close();
                 } catch (Exception e) {
-                    // TODO: handle exception
+                    e.printStackTrace();
+                } finally {
+                    synchronized (connessioni) {
+                        connessioni.remove(connectionSocket);
+                    }
                 }
             });
             clientThread.start();
